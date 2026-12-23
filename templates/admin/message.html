@@ -1,0 +1,3 @@
+{% extends 'admin/base.html' %}{% from 'admin/ui.html' import token, btn %}{% block body %}
+<a href="/admin/admin-center/messages"><i class="fa-solid fa-arrow-left"></i> Messages</a><div class="panel"><h1>{{m.topic}}</h1><dl><dt>From</dt><dd>{{m.name}}</dd><dt>Contact</dt><dd>{{m.contact}}</dd><dt>Received</dt><dd>{{m.created}}</dd></dl><p style="white-space:pre-wrap">{{m.message}}</p><div class="row">{% if reply %}<a class="button" href="{{reply}}" target="_blank" rel="noopener"><i class="fa-solid fa-reply"></i> Reply</a>{% endif %}{{btn('messages',m.id,'Delete','trash','bad')}}</div></div>
+{% endblock %}

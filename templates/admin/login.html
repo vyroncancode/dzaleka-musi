@@ -1,0 +1,3 @@
+{% extends 'admin/base.html' %}{% from 'admin/ui.html' import token, btn %}{% block body %}
+<div class="panel login"><h1><i class="fa-solid fa-lock"></i> Sign in</h1><form method="post">{{token()}}<input type="password" name="password" placeholder="Password" required autofocus><button>Sign in</button></form></div>
+{% endblock %}

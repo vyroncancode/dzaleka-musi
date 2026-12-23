@@ -1,0 +1,3 @@
+{% extends 'admin/base.html' %}{% from 'admin/ui.html' import token, btn %}{% block body %}
+<h1>Messages</h1>{% for m in msgs %}<a class="panel row" href="/admin/admin-center/messages/{{m.id}}">{% if not m.seen %}<u class="dot"></u>{% endif %}<b>{{m.name}}</b><span class="grow">{{m.topic}}: {{m.message|truncate(60)}}</span><small>{{m.created}}</small></a>{% else %}<p>No messages yet.</p>{% endfor %}
+{% endblock %}

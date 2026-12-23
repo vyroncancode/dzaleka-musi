@@ -1,0 +1,6 @@
+{% extends 'admin/base.html' %}{% from 'admin/ui.html' import token, btn %}{% block body %}
+<h1>Dashboard</h1>{% if weak %}<p class="flash">You still use the default password. <a href="/admin/admin-center/settings">Change it</a>.</p>{% endif %}
+<div class="grid">{% for icon,label,n in stats %}<div class="panel"><i class="fa-solid fa-{{icon}}"></i> {{label}}<strong>{{n}}</strong></div>{% endfor %}</div>
+{% for title,data in charts %}<div class="panel"><h2>{{title}}, last 14 days</h2>{% set top_=[data|map(attribute=1)|max,1]|max %}<div class="bars">{% for d,n in data %}<div title="{{d}}: {{n}}"><span>{{n or ''}}</span><i style="height:{{n/top_*100}}px"></i><small>{{d[3:]}}</small></div>{% endfor %}</div></div>{% endfor %}
+<div class="panel"><h2>Most viewed artists</h2>{% for t in top %}<p>{{t.name}}: {{t.n}}</p>{% else %}<p>No views yet.</p>{% endfor %}</div>
+{% endblock %}

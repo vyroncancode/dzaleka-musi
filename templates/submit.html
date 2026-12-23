@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}<div class="page-header"><h1>Submit your music</h1><p>For artists from Dzaleka and creators with a real connection to it.</p></div>
+<section class="rules-box"><div class="rules-grid"><div class="rule-col accept"><h3>We accept</h3><ul><li>Original singles, EPs and albums</li><li>Live sessions and freestyles</li><li>Accurate credits and public links</li></ul></div><div class="rule-col reject"><h3>We do not accept</h3><ul><li>Re-uploads without permission</li><li>Spam, ads or broken links</li><li>Hate speech or fake profiles</li></ul></div></div></section>
+<div class="form-card"><form method="post"><input type="hidden" name="csrf" value="{{csrf()}}">
+{% for n,l,t in [('artist','Artist or group name','text'),('title','Track or project title','text'),('contact','WhatsApp or social handle','text'),('link','YouTube or audio link','url')] %}<div class="field"><label>{{l}}</label><input type="{{t}}" name="{{n}}" required></div>{% endfor %}
+<div class="field"><label>Connection to Dzaleka</label><select name="connection"><option>Based in Dzaleka</option><option>Former Dzaleka resident</option><option>Collaborator or community tie</option></select></div>
+<div class="field"><label>Bio (shown on your profile)</label><textarea name="notes"></textarea></div>
+<label class="checkbox-row"><input type="checkbox" required><span>This music is original or authorized and fits the rules.</span></label><button class="submit-btn">Send submission</button></form></div>{% endblock %}

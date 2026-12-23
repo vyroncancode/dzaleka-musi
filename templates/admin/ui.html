@@ -1,0 +1,2 @@
+{% macro token() %}<input type="hidden" name="csrf" value="{{csrf()}}">{% endmacro %}
+{% macro btn(action,id,label,icon,cls='') %}<form method="post" action="/admin/admin-center/{{action}}/{{id}}" {% if cls=='bad' %}onsubmit="return confirm('{{label}}?')"{% endif %}><input type="hidden" name="csrf" value="{{csrf()}}"><button class="{{cls}}"><i class="fa-solid fa-{{icon}}"></i> {{label}}</button></form>{% endmacro %}

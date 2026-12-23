@@ -1,0 +1,5 @@
+{% extends 'admin/base.html' %}{% from 'admin/ui.html' import token, btn %}{% block body %}
+<h1>Artists</h1><form class="row panel" method="post" action="/admin/admin-center/artist/0">{{token()}}<input class="grow" name="name" placeholder="New artist name" required><button><i class="fa-solid fa-plus"></i> Add artist</button></form>
+<input type="search" placeholder="Search artists" oninput="document.querySelectorAll('[data-n]').forEach(e=>e.hidden=!e.dataset.n.includes(this.value.toLowerCase()))">
+{% for a in artists %}<div class="panel row" data-n="{{a.name|lower}}"><img class="face" src="{{photo(a)}}" alt=""><b class="grow">{{a.name}}</b>{% if a.banned %}<mark class="rejected">banned</mark>{% endif %}{% if a.home %}<mark>home</mark>{% endif %}<a class="button" href="/admin/admin-center/artist/{{a.id}}"><i class="fa-solid fa-sliders"></i> Manage</a></div>{% endfor %}
+{% endblock %}

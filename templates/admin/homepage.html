@@ -1,0 +1,11 @@
+{% extends 'admin/base.html' %}{% from 'admin/ui.html' import token, btn %}{% block body %}
+<h1>Home page</h1><p>Drag to reorder, or use the arrows. Up to eight artists.</p><ol id="on">{% for a in on %}<li class="panel row" draggable="true" data-id="{{a.id}}"></li>{% endfor %}</ol>
+<div class="row"><select id="add" class="grow"><option value="">Add an artist</option>{% for a in off %}<option value="{{a.id}}">{{a.name}}</option>{% endfor %}</select></div><form method="post" id="save">{{token()}}<input type="hidden" name="order"><button>Save home page</button></form>
+<script>
+const names={ {% for a in (on|list)+(off|list) %}"{{a.id}}":{{a.name|tojson}},{% endfor %} };let drag;
+function fill(li){li.innerHTML='<i class="fa-solid fa-grip-vertical"></i><b class="grow"></b>';li.querySelector('b').textContent=names[li.dataset.id];for(const [icon,fn] of [['arrow-up',()=>li.previousElementSibling&&li.previousElementSibling.before(li)],['arrow-down',()=>li.nextElementSibling&&li.nextElementSibling.after(li)],['xmark',()=>{add.add(new Option(names[li.dataset.id],li.dataset.id));li.remove()}]]){const b=document.createElement('button');b.type='button';b.className='soft';b.innerHTML=`<i class="fa-solid fa-${icon}"></i>`;b.onclick=fn;li.append(b)}li.ondragstart=()=>drag=li;li.ondragover=e=>{e.preventDefault();if(drag&&drag!==li){const r=li.getBoundingClientRect();e.clientY>r.top+r.height/2?li.after(drag):li.before(drag)}}}
+[...on.children].forEach(fill);
+add.onchange=()=>{if(add.value&&on.children.length<8){const li=document.createElement('li');li.className='panel row';li.draggable=true;li.dataset.id=add.value;fill(li);on.append(li);add.remove(add.selectedIndex)}else if(add.value)alert('Remove one first: the limit is eight.');add.value=''};
+document.getElementById('save').onsubmit=e=>e.target.order.value=[...on.children].map(l=>l.dataset.id)
+</script>
+{% endblock %}

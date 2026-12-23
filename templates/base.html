@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dzaleka Music{% endblock %}</title>
+<link rel="icon" href="/static/image/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/static/css/{{ page }}.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="/static/css/extra.css"><script>try{var p=JSON.parse(localStorage.getItem('dzaleka_music_settings')||'{}'),d=document.documentElement.dataset;if(p.theme==='dark'||p.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)d.theme='dark';for(var k of ['text','grid','saver','autoplay'])if(p[k])d[k]=p[k]}catch(e){}</script>
+</head><body>
+<header class="navbar"><div class="navbar-inner">
+<a href="/" class="brand"><img class="brand-logo" src="/static/image/logo.svg" alt="Dzaleka Music"><span class="brand-text">DZALEKA MUSIC</span></a>
+<nav class="nav-links">{% for url,label in [('/','Discover'),('/artists','Artists'),('/tracks','Tracks'),('/about','About')] %}<a href="{{url}}" {% if request.path==url %}class="active"{% endif %}>{{label}}</a>{% endfor %}</nav>
+<div class="nav-actions"><a href="/settings" class="icon-btn" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></a><a href="/submit" class="cta-btn">Submit</a></div>
+</div></header>
+{% for n in notices %}<div class="notice">🔔 {{ n.body }}</div>{% endfor %}
+<main class="container">
+{% for m in get_flashed_messages() %}<p class="sent" role="status"><i class="fa-solid fa-circle-check"></i> {{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}</main>
+<footer><span>© 2026 Dzaleka Music</span><div class="social">{% for s in socials %}<a href="{{s[1]}}" aria-label="{{s[0]}}" target="_blank" rel="noopener"><i class="{{ "fa-solid fa-globe" if s[0]=="website" else "fa-brands fa-"~s[0] }}"></i></a>{% endfor %}</div><div class="footer-links">{% for p in ['artists','tracks','library','about','settings','submit','contact'] %}<a href="/{{p}}">{{p|capitalize}}</a>{% endfor %}<a href="https://dzaleka.com" rel="noopener" target="_blank">Article</a></div></footer>
+<dialog id="player"><button onclick="player.close()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button><div></div></dialog>
+<script>
+document.addEventListener('click',e=>{const v=e.target.closest('[data-video]');if(!v)return;const a=document.documentElement.dataset.autoplay==='off'?0:1;player.querySelector('div').innerHTML=`<iframe src="https://www.youtube.com/embed/${v.dataset.video}?autoplay=${a}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;player.showModal()});
+player.addEventListener('close',()=>player.querySelector('div').innerHTML='');
+for(const i of document.querySelectorAll('[name=contact]')){const w=document.createElement('div');w.className='smart';i.before(w);w.innerHTML='<i></i>';w.append(i);i.oninput=()=>w.firstChild.className=/^\+?[\d\s()-]{5,}$/.test(i.value)?'fa-solid fa-phone':i.value?'fa-solid fa-at':''}
+</script></body></html>

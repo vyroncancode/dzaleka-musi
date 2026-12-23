@@ -1,0 +1,3 @@
+{% extends 'admin/base.html' %}{% from 'admin/ui.html' import token, btn %}{% block body %}
+<h1>Activity</h1>{% for i in items %}<div class="panel row"><span class="grow">{{i.what}}</span><small>{{i.at}}</small></div>{% else %}<p>Nothing yet.</p>{% endfor %}
+{% endblock %}
