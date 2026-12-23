@@ -1,10 +1,10 @@
 .about-hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(32px, 7vw, 72px);
-  margin-bottom: 24px;
+  padding: 48px 40px;
+  margin-bottom: 36px;
   border: 1px solid var(--border);
-  border-radius: 28px;
+  border-radius: 24px;
   background:
     radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.18), transparent 35%),
     radial-gradient(circle at 8% 100%, rgba(234, 88, 12, 0.09), transparent 38%),
@@ -24,12 +24,12 @@
 }
 
 .about-hero h1 {
-  max-width: 700px;
+  max-width: 680px;
   margin: 18px 0 14px;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2.3rem, 6vw, 4.4rem);
-  line-height: 1.04;
-  letter-spacing: -0.055em;
+  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .about-hero > p {
@@ -81,6 +81,36 @@
   background: var(--surface-hover);
 }
 
+.about-mission {
+  max-width: 700px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.about-mission > span {
+  color: var(--accent-hover);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-mission h2 {
+  margin: 10px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.about-mission p {
+  max-width: 610px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
 .about-links {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -101,6 +131,11 @@
   border-radius: 14px;
   background: rgba(245, 158, 11, 0.16);
   color: var(--accent-hover);
+}
+
+.about-links-icon i {
+  font-size: 16px;
+  line-height: 1;
 }
 
 .about-links-copy h2,
@@ -150,6 +185,11 @@
 
 .about-platforms .fa-spotify {
   color: #1db954;
+}
+
+.about-platforms i {
+  font-size: 13px;
+  line-height: 1;
 }
 
 .about-section {
@@ -214,7 +254,12 @@
 
 @media (max-width: 680px) {
   .about-hero {
-    border-radius: 22px;
+    padding: 32px 24px;
+    border-radius: 24px;
+  }
+
+  .about-mission {
+    margin-bottom: 44px;
   }
 
   .about-links {
