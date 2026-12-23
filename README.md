@@ -32,10 +32,6 @@ To recreate them by hand: `mkdir -p templates/admin static/css static/image inst
 Copy djemira.png, cecile.png, atolo.png, jay.png, val.png, job.png, Tresor.png and fil.png into
 `static/image/` (names are case-sensitive), or upload them in the admin center.
 
-## Admin center
-Local: http://127.0.0.1:5000/admin/admin-center
-Live: https://music.dzaleka.com/admin/admin-center
-Default password: 0000. Change it under Settings before going live.
 
 ## Going live (Linux server)
     pip install -r requirements.txt
