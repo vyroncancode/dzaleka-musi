@@ -209,7 +209,7 @@ def settings():
 
 @app.get('/about')
 def about():
-    return render_template('about.html', page='contact')
+    return render_template('about.html', page='about')
 
 @app.get('/<name>.html')
 def old(name):

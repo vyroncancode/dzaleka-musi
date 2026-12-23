@@ -1,2 +1,58 @@
-{% extends 'base.html' %}{% block body %}<div class="page-header"><h1>About Dzaleka Music</h1><p>A home for music from Dzaleka, Malawi, and from creators connected to the community.</p></div>
-{% for icon,h,t,u,l in [('headphones','Listen','Watch videos and play audio from every artist in one place.','/tracks','Open tracks'),('microphone','Discover artists','Read each artist’s story and follow them on social media.','/artists','See artists'),('paper-plane','Get featured','Send your name, a song link and a short bio. The team reviews it, and approval creates your page.','/submit','Submit music'),('shield-halved','Your rights','Is something yours, wrong or posted without permission? Ask for a correction or removal.','/contact','Contact us')] %}<div class="card"><h2><i class="fa-solid fa-{{icon}}"></i> {{h}}</h2><p>{{t}}</p><a href="{{u}}"><u>{{l}}</u></a></div>{% endfor %}{% endblock %}
+{% extends 'base.html' %}
+{% block title %}About Dzaleka Music{% endblock %}
+{% block body %}
+<section class="about-hero">
+  <span class="about-eyebrow"><i class="fa-solid fa-location-dot"></i> Dzaleka, Malawi</span>
+  <h1>A home for the music of Dzaleka.</h1>
+  <p>Dzaleka Music brings together artists, releases and stories from Dzaleka and the people connected to the community.</p>
+  <div class="about-actions">
+    <a class="about-button about-button-primary" href="/submit">Share your music <i class="fa-solid fa-arrow-right"></i></a>
+    <a class="about-button about-button-secondary" href="/artists">Meet the artists</a>
+  </div>
+</section>
+
+<section class="about-links" aria-labelledby="about-links-title">
+  <div class="about-links-icon"><i class="fa-solid fa-link"></i></div>
+  <div class="about-links-copy">
+    <h2 id="about-links-title">Already released your music?</h2>
+    <p>Send us a public YouTube or Spotify link. Links from other music and video platforms are welcome too—just make sure yours opens the release you want us to feature.</p>
+    <div class="about-platforms" aria-label="Accepted link examples">
+      <span><i class="fa-brands fa-youtube"></i> YouTube</span>
+      <span><i class="fa-brands fa-spotify"></i> Spotify</span>
+      <span><i class="fa-solid fa-circle-play"></i> Other platforms</span>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="about-how-title">
+  <div class="about-section-heading">
+    <span>Getting featured</span>
+    <h2 id="about-how-title">A simple way to share your work.</h2>
+  </div>
+  <div class="about-steps">
+    <article class="about-step">
+      <span class="about-step-number">01</span>
+      <h3>Send your details</h3>
+      <p>Tell us your artist name, the release you want to share, and how to reach you.</p>
+    </article>
+    <article class="about-step">
+      <span class="about-step-number">02</span>
+      <h3>Add a public link</h3>
+      <p>Paste a YouTube, Spotify or other public music or video link, then include a short bio.</p>
+    </article>
+    <article class="about-step">
+      <span class="about-step-number">03</span>
+      <h3>We review it</h3>
+      <p>Our team reviews submissions. If approved, your artist page and music will be featured here.</p>
+    </article>
+  </div>
+</section>
+
+<section class="about-footer-card">
+  <div>
+    <h2>Need a correction or removal?</h2>
+    <p>If something is yours, inaccurate or posted without permission, get in touch and tell us what needs attention.</p>
+  </div>
+  <a class="about-button about-button-secondary" href="/contact">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+</section>
+{% endblock %}
