@@ -1,9 +1,18 @@
-{% extends 'base.html' %}{% block title %}{{a.name}} — Dzaleka Music{% endblock %}{% block body %}
-<a href="/artists" class="back-link">← Back to artists</a>
-<section class="artist-hero"><img class="artist-avatar" src="{{photo(a)}}" alt="{{a.name}}"><div class="artist-hero-info"><h1>{{a.name}} {% if a.verified %}<i class="fa-solid fa-circle-check" title="Verified" style="color:#3b82f6;font-size:.6em"></i>{% endif %}</h1><p>{{a.genre}} {{a.location}}</p><div class="socials">{% for k in ['youtube','instagram','facebook','spotify','tiktok','soundcloud','website'] %}{% if a[k] %}<a class="social-btn" href="{{a[k]}}" aria-label="{{k}}" target="_blank" rel="noopener"><i class="{{'fa-solid fa-globe' if k=='website' else 'fa-brands fa-'~k}}"></i></a>{% endif %}{% endfor %}</div></div></section>
-{% if a.bio %}<section class="section"><h2>About</h2><div class="bio-card" style="white-space:pre-line">{{a.bio}}</div></section>{% endif %}
-{% from 'media.html' import card %}<section class="section"><div class="tabs">{% for kind,label in [('v','Videos'),('a','Audio')] %}<button data-tab="{{kind}}">{{label}}</button>{% endfor %}</div>
-{% for kind in ['v','a'] %}<div class="vgrid" id="tab-{{kind}}">{% for r in releases if ('spotify' in r.url) == (kind=='a') %}{{card(r,'')}}{% else %}<p>Nothing here yet.</p>{% endfor %}</div>{% endfor %}</section>
-<script>const B=[...document.querySelectorAll('[data-tab]')];function show(k){B.forEach(b=>{b.classList.toggle('on',b.dataset.tab==k);document.getElementById('tab-'+b.dataset.tab).hidden=b.dataset.tab!=k})}B.forEach(b=>b.onclick=()=>show(b.dataset.tab));show(document.querySelector('#tab-v .v')||!document.querySelector('#tab-a .v')?'v':'a')</script>
-<section class="section"><h2>You may also love these artists</h2><div class="recommend-strip">{% for o in others %}<a class="rec-item" href="/artist/{{o.slug}}"><img class="rec-avatar" src="{{photo(o)}}" alt=""><span>{{o.name}}</span></a>{% endfor %}</div></section>
+{% extends 'base.html' %}{% block title %}{{a.name}} — Dzaleka Music{% endblock %} {% block description %}{{ (a.bio or a.name ~ ' on Dzaleka Music: songs, videos and profile.')|truncate(160) }}{% endblock %} {% block image %}{{ photo(a) }}{% endblock %} {% block body %} ← Back to artists
+{{a.name}}
+{{a.name}} {% if a.verified %}{% endif %}
+{{a.genre}} {{a.location}}
+
+{% for k in ['youtube','instagram','facebook','spotify','tiktok','soundcloud','website'] %}{% if a[k] %}{% endif %}{% endfor %}
+{% if a.bio %}
+About
+{{a.bio}}
+{% endif %} {% from 'media.html' import card %} {% set videos = [] %}{% set audio = [] %} {% for r in releases %}{% if 'spotify' in r.url %}{% set _ = audio.append(r) %}{% else %}{% set _ = videos.append(r) %}{% endif %}{% endfor %} {% set tabs = [] %} {% if videos %}{% set _ = tabs.append(('v', 'Videos', videos)) %}{% endif %} {% if audio %}{% set _ = tabs.append(('a', 'Audio', audio)) %}{% endif %} {% if tabs %}
+{% for kind,label,items in tabs %}{{label}}{% endfor %}
+{% for kind,label,items in tabs %}
+{% for r in items %}{{card(r,'')}}{% endfor %}
+{% endfor %}
+{% endif %}
+You may also love these artists
+{% for o in others %}{{o.name}}{% endfor %}
 {% endblock %}
